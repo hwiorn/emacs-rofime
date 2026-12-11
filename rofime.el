@@ -1,6 +1,9 @@
 ;;; rofime.el --- Ring of Favorite Input Methods for Emacs -*- lexical-binding: t; -*-
 
+;; Copyright (C) 2026 Tim Lee <hwiorn@gmail.com>
+
 ;; Author: Tim Lee <hwiorn@gmail.com>
+;; Maintainer: Tim Lee <hwiorn@gmail.com>
 ;; URL: https://github.com/hwiorn/emacs-rofime
 ;; Version: 1.0.0
 ;; Package-Requires: ((emacs "28.1"))

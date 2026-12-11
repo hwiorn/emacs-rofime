@@ -1,5 +1,8 @@
 ;;; rofime-test.el --- ERT tests for emacs-rofime -*- lexical-binding: t; -*-
 
+;; Copyright (C) 2026 Tim Lee <hwiorn@gmail.com>
+;; Author: Tim Lee <hwiorn@gmail.com>
+
 (require 'ert)
 (require 'rofime)
 
