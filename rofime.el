@@ -104,12 +104,32 @@ METHODS is a list of input method names (strings) or nil (for no input method)."
     (setq rofime--ring (rofime-select-favorite-input-method)))
   rofime--ring)
 
+(defvar evil-state)
+(defvar evil-input-method)
+
+(defcustom rofime-auto-activate t
+  "When non-nil, automatically prime each buffer with the head of its RoFIME ring."
+  :type 'boolean
+  :group 'rofime)
+
+(defun rofime--evil-non-input-state-p ()
+  "Return non-nil when Evil is active in a non-text-input state."
+  (and (bound-and-true-p evil-local-mode)
+       (memq (bound-and-true-p evil-state) '(normal motion visual operator))))
+
 (defun rofime--apply-input-method (im)
-  "Activate input method IM in the current buffer, or deactivate if nil."
-  (if im
-      (set-input-method im)
-    (deactivate-input-method))
-  (setq-local default-input-method im))
+  "Activate input method IM in the current buffer, or deactivate if nil.
+When Evil is in a non-input state, update `evil-input-method' so the new
+layout takes effect immediately upon entering Insert/Replace/Emacs state."
+  (setq-local default-input-method im)
+  (when (bound-and-true-p evil-local-mode)
+    (setq-local evil-input-method im))
+  (if (rofime--evil-non-input-state-p)
+      (when current-input-method
+        (deactivate-input-method))
+    (if im
+        (set-input-method im)
+      (deactivate-input-method))))
 
 (defun rofime-swap-heads (ring)
   "Swap the first two elements of RING and return the updated list.
@@ -199,15 +219,20 @@ If RING has fewer than two elements, return RING unchanged."
 (defun rofime--sync-buffer (&optional _frame-or-window)
   "Initialize buffer-local RoFIME ring and `default-input-method' if needed."
   (unless (minibufferp)
-    (let ((ring (rofime--ensure-ring)))
+    (let* ((was-uninitialized (null rofime--ring))
+           (ring (rofime--ensure-ring)))
       (when ring
-        (setq-local default-input-method (car ring))))))
+        (setq-local default-input-method (car ring))
+        (when (and was-uninitialized rofime-auto-activate (car ring))
+          (rofime--apply-input-method (car ring)))))))
 
 (defun rofime--on-major-mode-change ()
   "Reset buffer-local RoFIME ring when `major-mode' changes."
   (setq rofime--ring (rofime-select-favorite-input-method))
   (when rofime--ring
-    (setq-local default-input-method (car rofime--ring))))
+    (setq-local default-input-method (car rofime--ring))
+    (when (and rofime-auto-activate (car rofime--ring))
+      (rofime--apply-input-method (car rofime--ring)))))
 
 (defun rofime--on-minibuffer-setup ()
   "Sync minibuffer input method with the previous buffer's RoFIME ring."
