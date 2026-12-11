@@ -16,6 +16,9 @@
 ;; more input methods (e.g., English/Dvorak, Korean Hangul, nil for terminals)
 ;; across buffers, isearch, minibuffer, and optional Evil states.
 ;;
+;; Based on the original RoFIME concept by slomo (https://kldp.org/comment/506530),
+;; modernized and extended by Tim Lee <hwiorn@gmail.com>.
+;;
 ;; Enable globally with:
 ;;   (rofime-mode 1)
 
