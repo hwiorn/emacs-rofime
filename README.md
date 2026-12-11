@@ -37,6 +37,10 @@ Manage per-major-mode rings of favorite Emacs input methods and switch effortles
 | `rofime-remove` | — | Remove an input method from the current buffer's ring |
 | `rofime-status` | — | Show current buffer's active input method and ring |
 
+## Author
+
+Tim Lee (`hwiorn@gmail.com`)
+
 ## License
 
 GPL-3.0-or-later
